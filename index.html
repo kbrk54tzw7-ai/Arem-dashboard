@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AREM</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Segoe UI, Arial, sans-serif; }
+  body { background:#f5f5f5; }
+ 
+.header {
+    background:#fff; padding:10px 20px; border-bottom:1px solid #ddd;
+    display:flex; justify-content:space-between; align-items:center; font-size:13px;
+  }
+.header h1 { font-size:20px; font-weight:600; }
+.header-right { display:flex; gap:15px; align-items:center; color:#666; }
+.logout { color:#0078d4; cursor:pointer; }
+ 
+#loginPage {
+    display:flex; justify-content:center; align-items:center;
+    height:calc(100vh - 50px); background:#f5f5f5;
+  }
+.login-box {
+    background:#fff; border:1px solid #ddd; border-radius:4px;
+    padding:40px 50px; width:400px;
+  }
+.login-box h2 { text-align:center; font-size:18px; margin-bottom:30px; }
+.login-box input {
+    width:100%; padding:10px; margin-bottom:15px;
+    border:1px solid #ccc; border-radius:3px; font-size:14px;
+  }
+.btn-login {
+    width:100%; padding:10px; background:#0078d4;
+    color:#fff; border:none; border-radius:3px; font-weight:600; cursor:pointer;
+  }
+ 
+.main { display:flex; height:calc(100vh - 50px); }
+.sidebar {
+    width:200px; background:#f5f5f5; border-right:1px solid #ccc;
+    padding-top:20px;
+  }
+.sidebar button {
+    width:180px; margin:5px 10px; padding:8px 15px;
+    background:#fff; border:1px solid #ccc; text-align:left;
+    font-size:13px; cursor:pointer;
+  }
+.sidebar button.active { background:#d0d0d0; font-weight:600; }
+ 
+.content { flex:1; padding:20px; background:#f5f5f5; overflow:auto; }
+ 
+.tabs { margin-bottom:-1px; }
+.tab {
+    background:#e0e0e0; padding:6px 15px; display:inline-block;
+    border:1px solid #ccc; border-bottom:none; border-radius:4px 4px 0 0;
+    font-size:13px; font-weight:600; margin-right:5px;
+  }
+.tab.active { background:#fff; border-bottom:1px solid #fff; }
+ 
+.container {
+    background:#fff; border:1px solid #ccc; padding:20px; min-height:500px;
+  }
+ 
+.dashboard-container {
+    display:grid; grid-template-columns:2fr 1fr; gap:20px;
+  }
+.cards {
+    display:grid; grid-template-columns:1fr 1fr; gap:15px;
+  }
+.card {
+    border:1px solid #ddd; border-radius:8px; padding:30px 20px;
+    text-align:center; background:#fff; cursor:pointer;
+  }
+.circle {
+    width:80px; height:80px; border-radius:50%; margin:0 auto 10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; font-weight:bold; border:8px solid #4CAF50;
+  }
+.circle-95 { border-right-color:#e0e0e0; }
+.circle-65 { border-right-color:#e0e0e0; border-bottom-color:#e0e0e0; }
+.card-icon { font-size:40px; margin-bottom:10px; }
+.card-label { font-size:12px; font-weight:600; color:#333; }
+ 
+.pic-area,.calendar {
+    border:1px solid #ddd; padding:10px; margin-bottom:15px; background:#fff;
+  }
+.pic-title,.cal-month { font-size:12px; font-weight:600; margin-bottom:10px; }
+.cal-grid {
+    display:grid; grid-template-columns:repeat(7,1fr); gap:5px;
+    font-size:11px; text-align:center;
+  }
+.cal-day { color:#666; font-weight:600; }
+.cal-date.active { background:#0078d4; color:#fff; }
+ 
+.eq-container { display:flex; gap:30px; }
+.big-circle {
+    width:180px; height:180px; border-radius:50%;
+    background: conic-gradient(#4CAF50 360deg, #e0e0e0 0deg);
+    display:flex; align-items:center; justify-content:center; margin:0 auto; position:relative;
+  }
+.big-circle::before {
+    content:""; position:absolute; width:140px; height:140px;
+    background:#fff; border-radius:50%;
+  }
+.big-circle span { position:relative; font-size:40px; font-weight:bold; }
+ 
+table { width:100%; border-collapse:collapse; font-size:12px; }
+table th {
+    background:#f0f0f0; border:1px solid #ddd; padding:8px; text-align:left;
+  }
+table td { border:1px solid #ddd; padding:8px; }
+.status-ok { background:#4CAF50; color:#fff; text-align:center; font-weight:bold; }
+.status-ng { background:#f44336; color:#fff; text-align:center; font-weight:bold; }
+.update-cell {
+    background:#4CAF50; color:#fff; font-size:10px; line-height:1.4;
+  }
+</style>
+</head>
+<body>
+ 
+<div class="header">
+  <div>
+    <h1>AREM. <span style="font-size:11px;">Version 1.0.0</span></h1>
+  </div>
+  <div class="header-right">
+    <span>LGE Internal Use Only</span>
+    <span>English</span>
+    <span id="userInfo" style="display:none">ALDAM WILDAN SAPUTRA | LGERC DQA TEAM</span>
+    <span id="logoutBtn" class="logout" style="display:none" onclick="logout()">Logout</span>
+  </div>
+</div>
+ 
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-box">
+    <h2>Aging Room Equipment Management</h2>
+    <input type="text" id="username" value="KD007770">
+    <input type="password" id="password" value="1234">
+    <button class="btn-login" onclick="login()">Login</button>
+  </div>
+</div>
+ 
+<!-- DASHBOARD -->
+<div id="dashboardPage" style="display:none">
+  <div class="main">
+    <div class="sidebar">
+      <button class="active" onclick="showDashboard()">HOME</button>
+      <button onclick="showEquipment()">EQUIPMENT CONDITION</button>
+      <button onclick="alert('ADD EQUIPMENT')">ADD EQUIPMENT</button>
+      <button onclick="alert('USB USAGE STATUS')">USB USAGE STATUS</button>
+    </div>
+    <div class="content">
+      <div class="dashboard-container">
+        <div class="cards">
+          <div class="card" onclick="showEquipment()">
+            <div class="circle">100%</div>
+            <div class="card-label">EQUIPMENT CONDITION</div>
+          </div>
+          <div class="card" onclick="alert('ADD EQUIPMENT')">
+            <div class="card-icon">📋</div>
+            <div class="card-label">ADD EQUIPMENT</div>
+          </div>
+          <div class="card" onclick="alert('CALIBRATION')">
+            <div class="circle circle-95">95%</div>
+            <div class="card-label">EQUIPMENT CALIBRATION<br>STATUS</div>
+          </div>
+          <div class="card" onclick="alert('USB STATUS')">
+            <div class="circle circle-65">65%</div>
+            <div class="card-label">USB USAGE STATUS</div>
+          </div>
+        </div>
+ 
+        <div>
+          <div class="pic-area">
+            <div class="pic-title">PIC Area</div>
+            <div style="font-size:12px">High Temp. Room<br><span style="color:#666">Aldam Wildan Saputra</span></div>
+            <div style="font-size:12px; margin-top:10px">Normal Temp. Room<br><span style="color:#666">Muhammad Fabian Ferdian</span></div>
+          </div>
+ 
+          <div class="calendar">
+            <div class="cal-month">JANUARY</div>
+            <div class="cal-grid">
+              <div class="cal-day">Su</div><div class="cal-day">Mo</div><div class="cal-day">Tu</div>
+              <div class="cal-day">We</div><div class="cal-day">Th</div><div class="cal-day">Fr</div>
+              <div class="cal-day">Sa</div>
+              <div></div><div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div>
+              <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+              <div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div>
+              <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div>
+              <div>26</div><div class="active">27</div><div>28</div>
+              <div class="active">29</div><div>30</div><div>31</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- EQUIPMENT -->
+<div id="equipmentPage" style="display:none">
+  <div class="main">
+    <div class="sidebar">
+      <button onclick="showDashboard()">HOME</button>
+      <button class="active">EQUIPMENT CONDITION</button>
+      <button onclick="alert('ADD EQUIPMENT')">ADD EQUIPMENT</button>
+      <button onclick="alert('USB USAGE STATUS')">USB USAGE STATUS</button>
+    </div>
+    <div class="content">
+      <div class="tabs">
+        <span class="tab active">EQUIPMENT CONDITION</span>
+      </div>
+      <div class="container">
+        <div style="text-align:right; margin-bottom:10px; font-size:13px">
+          LOCATION:
+          <select id="locFilter" onchange="filterTable(this.value)">
+            <option value="ALL">ALL</option>
+            <option value="HIGH TEMP AGING">HIGH TEMP AGING</option>
+            <option value="NORMAL TEMP AGING">NORMAL TEMP AGING</option>
+          </select>
+        </div>
+ 
+        <div class="eq-container">
+          <div style="width:220px; text-align:center; padding-top:50px">
+            <div class="big-circle"><span>100%</span></div>
+          </div>
+ 
+          <div style="flex:1; overflow-x:auto">
+            <table id="eqTable">
+              <thead>
+                <tr>
+                  <th>EQUIPMENT</th><th>USB NO</th><th>ASSET NO</th><th>LOCATION</th>
+                  <th>CONDITION</th><th>EQUIPMENT CALIBRATION</th><th>CALIBRATION DATE</th>
+                  <th>STATUS</th><th>UPDATE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>STAINLEES RULE 30</td><td>-</td><td>-</td>
+                  <td>HIGH TEMP AGING</td><td>-</td>
+                  <td>CALIBRATION</td><td>2024-11-28</td>
+                  <td class="status-ok">OK</td>
+                  <td class="update-cell">ALDAM WILDA SAPUTRA<br>aldam.sandru...<br>2months ago</td>
+                </tr>
+                <tr>
+                  <td>STAINLEES RULE 60</td><td>-</td><td>-</td>
+                  <td>HIGH TEMP AGING</td><td>-</td>
+                  <td>CALIBRATION</td><td>2024-11-28</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>USB</td><td>#40</td><td>-</td>
+                  <td>HIGH TEMP AGING</td><td>CORRUPT</td>
+                  <td>-</td><td>-</td>
+                  <td class="status-ng">NG</td><td></td>
+                </tr>
+                <tr>
+                  <td>PUSH PULL GAUGE</td><td>-</td><td>IC****</td>
+                  <td>HIGH TEMP AGING</td><td>-</td>
+                  <td>CALIBRATION</td><td>2024-11-28</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>KONICA MINOLTA</td><td>-</td><td>IC****</td>
+                  <td>HIGH TEMP AGING</td><td>-</td>
+                  <td>CALIBRATION</td><td>2024-11-28</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>LUKAS</td><td>-</td><td>IC****</td>
+                  <td>HIGH TEMP AGING</td><td>-</td>
+                  <td>CALIBRATION</td><td>2024-11-28</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>HDMI CABLE</td><td>-</td><td>-</td>
+                  <td>NORMAL TEMP AGING</td><td>BROKEN WIRES</td>
+                  <td>-</td><td>-</td>
+                  <td class="status-ng">NG</td><td></td>
+                </tr>
+                <tr>
+                  <td>HANDRILL</td><td>-</td><td>IC****</td>
+                  <td>NORMAL TEMP AGING</td><td>-</td>
+                  <td>-</td><td>-</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>ELECTRIC STRAPPING<
+              td><td>-</td><td>IC****</td>
+                  <td>NORMAL TEMP AGING</td><td>-</td>
+                  <td>-</td><td>-</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+                <tr>
+                  <td>BACK SUPPORT</td><td>-</td><td>-</td>
+                  <td>NORMAL TEMP AGING</td><td>-</td>
+                  <td>-</td><td>-</td>
+                  <td class="status-ok">OK</td><td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+function login() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('dashboardPage').style.display = 'block';
+  document.getElementById('userInfo').style.display = 'inline';
+  document.getElementById('logoutBtn').style.display = 'inline';
+}
+ 
+function logout() {
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('dashboardPage').style.display = 'none';
+  document.getElementById('equipmentPage').style.display = 'none';
+  document.getElementById('userInfo').style.display = 'none';
+  document.getElementById('logoutBtn').style.display = 'none';
+}
+ 
+function showDashboard() {
+  document.getElementById('dashboardPage').style.display = 'block';
+  document.getElementById('equipmentPage').style.display = 'none';
+}
+ 
+function showEquipment() {
+  document.getElementById('dashboardPage').style.display = 'none';
+  document.getElementById('equipmentPage').style.display = 'block';
+}
+ 
+function filterTable(loc) {
+  let rows = document.querySelectorAll('#eqTable tbody tr');
+  rows.forEach(row => {
+    if(loc === 'ALL' || row.cells[3].innerText === loc) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+</script>
+ 
+</body>
+</html>
